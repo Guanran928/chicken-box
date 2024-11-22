@@ -7,21 +7,24 @@ type Button = {
 };
 
 const audioCache: Record<string, AudioBuffer> = {};
+const audioContext = new AudioContext();
 
 const audioPlay = async (url: string) => {
+  if (audioContext.state === "suspended") {
+    await audioContext.resume();
+  }
+
   if (!audioCache[url]) {
-    const context = new AudioContext();
     const audioBuffer = await fetch(url)
       .then((res) => res.arrayBuffer())
-      .then((arrayBuffer) => context.decodeAudioData(arrayBuffer));
+      .then((arrayBuffer) => audioContext.decodeAudioData(arrayBuffer));
 
     audioCache[url] = audioBuffer;
   }
 
-  const context = new AudioContext();
-  const source = context.createBufferSource();
+  const source = audioContext.createBufferSource();
   source.buffer = audioCache[url];
-  source.connect(context.destination);
+  source.connect(audioContext.destination);
   source.start();
 };
 
