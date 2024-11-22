@@ -3,13 +3,19 @@
 @tailwind utilities;
 
 @layer components {
-  .chicken-button {
-    @apply relative py-3 px-4 inline-flex items-center gap-x-2 -ms-px first:rounded-s-lg first:ms-0 last:rounded-e-lg text-sm font-medium focus:z-10 border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-800;
-    counter-increment: index;
+  #cxk-container {
+    @apply flex flex-col gap-2;
   }
 
-  .chicken-button:before {
+  #cxk-container > * {
+    @apply inline-flex rounded-lg shadow-sm;
+  }
+
+  #cxk-container > * > * {
+    @apply relative h-12 w-16 justify-center inline-flex items-center gap-x-2 -ms-px first:rounded-s-lg first:ms-0 last:rounded-e-lg text-sm font-medium focus:z-10 border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-800;
+  }
+
+  #cxk-container > * > * > * {
     @apply absolute top-1 left-1 text-xs text-neutral-500;
-    content: counter(index);
   }
 }
