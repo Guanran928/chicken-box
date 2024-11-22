@@ -36,13 +36,32 @@
         checks.formatting = treefmtEval.config.build.check inputs.self;
 
         ### nix develop
-        devShells.default = pkgs.mkShellNoCC {
-          nativeBuildInputs = with pkgs; [
-            nodePackages.prettier
-            nodejs
-            pnpm
-            typescript-language-server
-          ];
+        devShells.default = pkgs.mkShell {
+          nativeBuildInputs =
+            with pkgs;
+            [
+              nodePackages.prettier
+              typescript-language-server
+
+              nodejs
+              pnpm
+
+              cargo
+              openssl
+              pango
+              pkg-config
+              rustc
+              webkitgtk_4_1
+            ]
+            ++ (with gst_all_1; [
+              gst-libav
+              gst-plugins-bad
+              gst-plugins-base
+              gst-plugins-good
+              gst-plugins-ugly
+              gstreamer
+            ]);
+
         };
       }
     );
