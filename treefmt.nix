@@ -6,7 +6,6 @@
     gofmt.enable = true;
     nixfmt.enable = true;
     prettier.enable = true;
-    rustfmt.enable = true;
     statix.enable = true;
   };
 
