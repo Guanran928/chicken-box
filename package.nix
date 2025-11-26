@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    homepage = "https://git.ny4.dev/nyancat/chicken-box";
+    homepage = "https://github.com/Guanran928/chicken-box";
     license = lib.licenses.mit;
   };
 })
