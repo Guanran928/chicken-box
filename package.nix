@@ -1,7 +1,9 @@
 {
   lib,
+  fetchPnpmDeps,
   nodejs,
   pnpm,
+  pnpmConfigHook,
   stdenv,
 }:
 stdenv.mkDerivation (finalAttrs: {
@@ -12,13 +14,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpm.configHook
+    pnpm
+    pnpmConfigHook
   ];
 
-  pnpmDeps = pnpm.fetchDeps {
+  pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     fetcherVersion = 2;
-    hash = "sha256-OARzZQJcnzUL4zoI0a9immoopc08Cj3dRxlvF4qr+7M=";
+    hash = "sha256-ib7ziWZ1XY80me0ZZc7lEIBcNcUDvHBvl6tskQ3U+J8=";
   };
 
   buildPhase = ''
